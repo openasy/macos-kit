@@ -1,0 +1,16 @@
+# Swift Package Manager / Xcode
+.build/
+.swiftpm/
+build/
+DerivedData/
+xcuserdata/
+*.xcodeproj/
+*.xcarchive
+.DS_Store
+# Keys, certificates and passwords never enter the repository
+.env
+*.p8
+*.p12
+__pycache__/
+# Local screenshots
+shots/

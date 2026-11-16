@@ -1,0 +1,24 @@
+# The macos-kit sample app: the kit's parts (theme, buttons, fields, grid, editor, shell) in both themes
+name: OpenAsyMacSample
+options:
+  bundleIdPrefix: com.openasy
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  OpenAsyMacKit:
+    path: ..
+targets:
+  OpenAsyMacSample:
+    type: application
+    platform: macOS
+    sources: [Sources]
+    dependencies:
+      - package: OpenAsyMacKit
+        product: OpenAsyMacKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.openasy.macos-kit.sample
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"

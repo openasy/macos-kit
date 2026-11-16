@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      # The kit and @openasy/ui side by side, as on a developer's Mac: the theme is checked against ui's theme.css.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: macos-kit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: openasy/ui
+          path: ui
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      # Generated theme and texts, swift build and swift test, the sample app. The server tests (tools/db-test.sh) are
+      # skipped here: they need Docker, which macOS runners do not have.
+      - name: Check the kit
+        run: macos-kit/tools/check-all.sh
+        env:
+          DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
